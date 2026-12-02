@@ -141,9 +141,11 @@ internal class Program {
                         Console.WriteLine($"misscount {misscount}");
                         Console.WriteLine($"previous misscount {previousMisscount}");
                         try {
-                            await device.VibrateAsync(0.5);
+                            //await device.VibrateAsync(0.5);
+                            await device.RunOutputAsync(DeviceOutput.Vibrate.Percent(0.5));
                             await Task.Delay(1000);
-                            await device.VibrateAsync(0);
+                            //await device.VibrateAsync(0);
+                            await device.RunOutputAsync(DeviceOutput.Vibrate.Percent(0));
                         }
                         catch (Exception e) {
                             Console.WriteLine($"Problem vibrating: {e}");
@@ -163,9 +165,11 @@ internal class Program {
                     }
                     if (previousSB < sliderBreak) {
                         try {
-                            await device.VibrateAsync(0.5);
+                            //await device.VibrateAsync(0.5);
+                            await device.RunOutputAsync(DeviceOutput.Vibrate.Percent(0.5));
                             await Task.Delay(1000);
-                            await device.VibrateAsync(0);
+                            //await device.VibrateAsync(0);
+                            await device.RunOutputAsync(DeviceOutput.Vibrate.Percent(0));
                         }
                         catch (Exception e) {
                             Console.WriteLine($"Problem vibrating: {e}");
@@ -184,9 +188,11 @@ internal class Program {
                     
                      if (baseAddresses.GeneralData.Mods.Equals(2048) && baseAddresses.GeneralData.OsuStatus == OsuMemoryStatus.Playing) {
                              try {
-                                 await device.VibrateAsync(0.5);
+                                 //await device.VibrateAsync(0.5);
+                                 await device.RunOutputAsync(DeviceOutput.Vibrate.Percent(0.5));
                                  await Task.Delay(1000);
-                                 await device.VibrateAsync(0);
+                                 //await device.VibrateAsync(0);
+                                 await device.RunOutputAsync(DeviceOutput.Vibrate.Percent(0));
                              }
                              catch (Exception e) {
                                  Console.WriteLine($"Problem vibrating: {e}");
@@ -197,9 +203,11 @@ internal class Program {
                     try {
                         if (!badGirlWarning) {
                             Console.WriteLine("osu is not open. bad girl");
-                            await device.VibrateAsync(0.5);
+                            //await device.VibrateAsync(0.5);
+                            await device.RunOutputAsync(DeviceOutput.Vibrate.Percent(0.5));
                             await Task.Delay(5000);
-                            await device.VibrateAsync(0);
+                            //await device.VibrateAsync(0);
+                            await device.RunOutputAsync(DeviceOutput.Vibrate.Percent(0));
                             Console.WriteLine("i hope this taught you a lesson >:3");
                             badGirlWarning = true;
                         }
